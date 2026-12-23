@@ -475,6 +475,36 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* ---------- som (WebAudio, sem arquivos) ---------- */
 let AC = null, muted = false;
 const ac = () => (AC ||= new (window.AudioContext || window.webkitAudioContext)());
+
+/* celular: iPhone/Android só liberam o som dentro de um toque, e o iPhone
+   silencia o áudio da página com a chave de silencioso. Este bloco libera
+   o som no primeiro toque e coloca a página no modo "reprodução de mídia". */
+try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+let unlocked = false, silentEl = null;
+function silentWavUrl(){
+  const sr = 8000, n = sr/2, buf = new ArrayBuffer(44 + n*2), v = new DataView(buf);
+  const w = (o, str) => [...str].forEach((ch,i) => v.setUint8(o+i, ch.charCodeAt(0)));
+  w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([buf], {type:'audio/wav'}));
+}
+function unlockAudio(){
+  try{
+    const c = ac();
+    if (c.state !== 'running') c.resume();
+    const b = c.createBuffer(1, 1, 22050), src = c.createBufferSource();
+    src.buffer = b; src.connect(c.destination); src.start(0);
+    if (!silentEl){
+      silentEl = new Audio(silentWavUrl()); silentEl.loop = true; silentEl.setAttribute('playsinline','');
+      silentEl.volume = 0.01;
+    }
+    const pr = silentEl.play(); if (pr && pr.catch) pr.catch(()=>{});
+    if (c.state === 'running') unlocked = true;
+  }catch(e){}
+}
+['touchstart','touchend','pointerdown','click','keydown'].forEach(ev =>
+  addEventListener(ev, () => { if (!unlocked) unlockAudio(); }, {capture:true, passive:true}));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') unlocked = false; });
 function tone(f, d=.15, type='sine', v=.15, when=0, slide=0){
   if (muted) return; const c = ac(), t = c.currentTime + when;
   const o = c.createOscillator(), g = c.createGain();

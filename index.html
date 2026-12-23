@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
 <title>Hyori Collect · Abertura ao vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
@@ -282,18 +283,83 @@
   .hc .owner del{color:#ff6b81;font-weight:600;margin-right:6px}
 
   .toast{position:fixed;right:24px;top:90px;z-index:40;background:#141024f0;border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:12px;padding:14px 18px;max-width:340px;
-      font-size:14px;box-shadow:0 20px 60px #000a;transform:translateX(420px);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+      font-size:14px;box-shadow:0 20px 60px #000a;transform:translateX(calc(100% + 40px));transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
   .toast.show{transform:none}
   .toast b{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple2);margin-bottom:4px}
   .toast.gold{border-left-color:var(--gold)} .toast.gold b{color:var(--gold)}
   .toast.red{border-left-color:var(--red)} .toast.red b{color:var(--red)}
 
   @media (max-width:1000px){
+    html,body{overflow-x:hidden} main{overflow-x:clip} .stage{overflow:hidden}
     .hero{grid-template-columns:1fr}
     h1.title{font-size:70px} .ekim-hero h1{font-size:60px}
     .links{display:none} .grid,.stats{grid-template-columns:repeat(2,1fr)}
     .alert .box{font-size:60px} .alert .box.ekim{font-size:64px}
     nav{padding:14px 18px} main{padding:24px 18px}
+  }
+  /* ===== celular ===== */
+  @media (max-width:640px){
+    html,body{overflow-x:hidden}
+    main{overflow-x:clip;padding:18px 14px 50px}
+    nav{padding:10px 14px;gap:10px}
+    .brand{min-width:0}
+    .brand .logo{width:30px;height:30px} .brand .logo svg{width:28px;height:28px}
+    .brand .name{font-size:21px}
+    .navr{gap:8px;margin-left:auto}
+    .navr .btn-p,.navr .avatar{display:none}
+    .bg .moon{width:90px;height:90px;right:-18px;top:64px;opacity:.55}
+    .mute{width:34px;height:34px;font-size:14px}
+
+    .hero{gap:6px;min-height:0}
+    .kicker{font-size:10px;letter-spacing:1.6px}
+    h1.title{font-size:58px;margin:10px 0 8px}
+    .subtitle{font-size:20px} .subtitle em{font-size:24px}
+    .desc{font-size:14px;margin-top:8px}
+    .ekim-hero h1{font-size:50px;margin:8px 0 4px}
+    .ekim-hero .k2{font-size:11px;letter-spacing:2px}
+    .ekim-hero .tag{font-size:16px;letter-spacing:1.5px}
+    .decree{font-size:12.5px;padding:12px 14px;margin-top:14px}
+
+    .dest{margin-top:16px;padding:12px 14px}
+    .dest .av{width:40px;height:40px}
+    .dest .who{font-size:18px}
+    .guild{margin-top:14px}
+    .gbtns{gap:8px}
+    .gbtn{padding:10px;gap:8px}
+    .gbtn .gi{width:30px;height:30px;font-size:15px}
+    .gbtn b{font-size:13px} .gbtn small{font-size:10.5px}
+    .ctas{flex-wrap:wrap;margin-top:14px}
+    .btn-big{flex:1 1 100%;padding:16px;font-size:14px}
+    .btn-ghost{flex:1 1 100%;padding:12px}
+
+    .stage{height:470px;overflow:hidden;perspective:1000px;scroll-margin-top:60px}
+    .rays{width:600px;height:600px}
+    .ring{width:300px;height:110px} .ring.r2{width:350px;height:130px}
+    .pack{transform:scale(.88)} .pack.shake,.pack.torn{transform:none}
+    .card{width:220px;height:307px}
+    .hit{width:270px;height:377px}
+    .crown{font-size:64px;filter:drop-shadow(0 4px 6px #000c) drop-shadow(0 0 18px #ffd76b)}
+    .crown.drop{animation-name:crownm}
+    @keyframes crownm{0%{top:-200px;opacity:1;transform:translateX(-50%) rotate(-40deg)}100%{top:2px;opacity:1;transform:translateX(-50%) rotate(-12deg)}}
+    .banner{bottom:28px;font-size:13px;padding:8px 16px} .banner.ek{font-size:14px}
+
+    .alert .box{font-size:40px;text-align:center;padding:0 12px;line-height:.95}
+    .alert .box small{font-size:15px;letter-spacing:3px;margin-top:6px}
+    .alert .box.ekim{font-size:56px} .alert .box.ekim small{font-size:15px;letter-spacing:2px}
+
+    .toast{top:10px;left:10px;right:10px;max-width:none;transform:translateY(-160%)}
+
+    .stats{grid-template-columns:repeat(2,1fr);padding:8px;gap:0}
+    .stats>div{flex-direction:column;text-align:center;gap:6px;padding:12px 4px;border:0}
+    .stats .ic{width:40px;height:40px;font-size:17px}
+    .stats .n{font-size:22px} .stats .l{font-size:9.5px;letter-spacing:1px}
+
+    .sec{margin:30px 0 14px} .sec h2{font-size:28px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .hc{padding:8px}
+    .hc h3{font-size:17px;margin-top:8px} .hc h3 span{font-size:11px}
+    .hc .m{font-size:11px} .hc .s{font-size:10.5px;margin-top:4px}
+    .hc .b{font-size:12px;margin-top:8px;flex-wrap:wrap;gap:2px}
   }
 </style>
 </head>
@@ -472,6 +538,10 @@ $('#hit').addEventListener('mousemove', e => {
   $('#pic').style.setProperty('--mx', (100-x*100)+'%'); $('#pic').style.setProperty('--my', y*100+'%');
   if (e.currentTarget.classList.contains('flipped')) e.currentTarget.style.transform = `rotateY(${180 + (x-.5)*-24}deg) rotateX(${(y-.5)*-16}deg)`;
 });
+$('#hit').addEventListener('touchmove', e => {
+  const t = e.touches[0], r = e.currentTarget.getBoundingClientRect();
+  $('#pic').style.setProperty('--mx', (100-(t.clientX-r.left)/r.width*100)+'%'); $('#pic').style.setProperty('--my', (t.clientY-r.top)/r.height*100+'%');
+}, {passive:true});
 $('#hit').addEventListener('mouseleave', e => { if (e.currentTarget.classList.contains('flipped')) e.currentTarget.style.transform = ''; });
 
 /* ---------- cartas comuns ---------- */
@@ -531,6 +601,7 @@ async function run(){
   $('#open').disabled = true;
   document.querySelectorAll('.gbtn').forEach(b => b.disabled = true);
   const ekim = guild === 'ekim';
+  if (matchMedia('(max-width:1000px)').matches) $('#stage').scrollIntoView({behavior:'smooth', block:'center'});
   const c = ekim ? sorteioEkim() : CHARIZARD;
   $('#hitImg').outerHTML = `<img id="hitImg" src="cartas/${c.img}.webp" alt="${c.name}">`;
 
